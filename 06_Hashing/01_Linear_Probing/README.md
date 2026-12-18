@@ -1,27 +1,34 @@
-# Depth First Search (DFS)
+# Hashing using Linear Probing
 
 ## Problem Statement
-Perform depth first search traversal on a graph using recursion.
+Insert and search elements in a hash table using linear probing to resolve collisions.
 
 ## Algorithm
-1. Mark the start vertex as visited and print it.
-2. Visit an unvisited adjacent vertex.
-3. Recursively perform DFS on that vertex.
-4. Backtrack when no unvisited adjacent vertex is found.
-5. Repeat until all vertices are visited.
+1. Calculate index = key % SIZE.
+2. If the index is empty, insert the key.
+3. If collision occurs, move to next index using (index + 1) % SIZE.
+4. Repeat until empty position is found.
+5. For searching, follow the same probing sequence.
 
 ## Sample Input/Output
-Input: Start Vertex: 0
-Output: 0 1 3 2 4
+Input: 15 25 35 20 30
+Output:
+15 inserted at index 5
+25 inserted at index 6
+35 inserted at index 7
+20 inserted at index 0
+30 inserted at index 1
+25 found at index 6
+99 not found
 
 ## Test Cases
 | Input | Expected Output | Actual Output |
 |---|---|---|
-| Start: 0 | 0 1 3 2 4 | 0 1 3 2 4 |
-| Start: 1 | 1 0 2 4 3 | 1 0 2 4 3 |
-| Start: 2 | 2 0 1 3 4 | 2 0 1 3 4 |
-| Start: 4 | 4 2 0 1 3 | 4 2 0 1 3 |
+| Insert 15 | Inserted at index 5 | Inserted at index 5 |
+| Insert 25 | Inserted at index 6 | Inserted at index 6 |
+| Search 25 | 25 found at index 6 | 25 found at index 6 |
+| Search 99 | 99 not found | 99 not found |
 
 ## Complexity
-- Time Complexity: O(V + E)
-- Space Complexity: O(V)
+- Time Complexity: O(1) Average
+- Space Complexity: O(n)
